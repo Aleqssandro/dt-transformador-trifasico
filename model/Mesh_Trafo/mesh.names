@@ -1,0 +1,18 @@
+! ----- names for bodies -----
+$ A_HV_Minus = 1
+$ A_LV_Minus = 2
+$ A_LV_Plus = 3
+$ A_HV_Plus = 4
+$ B_HV_Minus = 5
+$ B_LV_Minus = 6
+$ core = 7
+$ B_LV_Plus = 8
+$ B_HV_Plus = 9
+$ C_HV_Minus = 10
+$ C_LV_Minus = 11
+$ C_LV_Plus = 12
+$ C_HV_Plus = 13
+$ Air = 14
+! ----- names for boundaries -----
+$ Outer = 1
+$ bnry16 = 2

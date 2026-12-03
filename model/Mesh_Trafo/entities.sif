@@ -1,0 +1,66 @@
+!------ Skeleton for body section -----
+Body 1
+  Name = A_HV_Minus
+End
+
+Body 2
+  Name = A_LV_Minus
+End
+
+Body 3
+  Name = A_LV_Plus
+End
+
+Body 4
+  Name = A_HV_Plus
+End
+
+Body 5
+  Name = B_HV_Minus
+End
+
+Body 6
+  Name = B_LV_Minus
+End
+
+Body 7
+  Name = core
+End
+
+Body 8
+  Name = B_LV_Plus
+End
+
+Body 9
+  Name = B_HV_Plus
+End
+
+Body 10
+  Name = C_HV_Minus
+End
+
+Body 11
+  Name = C_LV_Minus
+End
+
+Body 12
+  Name = C_LV_Plus
+End
+
+Body 13
+  Name = C_HV_Plus
+End
+
+Body 14
+  Name = Air
+End
+
+!------ Skeleton for boundary section -----
+Boundary Condition 1
+  Name = Outer
+End
+
+Boundary Condition 2
+  Name = bnry16
+End
+

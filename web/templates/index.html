@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="dashboard">
+        <section class="simulation-panel">
+            <div class="simulation-frame">
+                <img
+                    id="simulation-image"
+                    
+                    alt="Resultado atual da simulação eletromagnética"
+                >
+                <div id="image-status" class="status-badge">Atualizando...</div>
+            </div>
+        </section>
+
+        <section class="monitor-panel">
+            <header class="monitor-header">
+                <h1>Digital Twin</h1><p>Transformador trifásico · Baixa tensão</p><p id="case-info">Nenhum resultado publicado</p>
+                <span id="connection-status" class="connection-status">Aguardando dados</span>
+            </header>
+
+            <article class="metric-card">
+                <h2>TENSÃO EFICAZ</h2>
+
+                <div class="phase-grid">
+                    <div class="phase-box">
+                        <span class="phase-name">FASE A</span>
+                        <span class="phase-value">
+                            <strong id="voltage-a">--</strong><small> V</small>
+                        </span>
+                    </div>
+
+                    <div class="phase-box">
+                        <span class="phase-name">FASE B</span>
+                        <span class="phase-value">
+                            <strong id="voltage-b">--</strong><small> V</small>
+                        </span>
+                    </div>
+
+                    <div class="phase-box">
+                        <span class="phase-name">FASE C</span>
+                        <span class="phase-value">
+                            <strong id="voltage-c">--</strong><small> V</small>
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="metric-card">
+                <h2>CORRENTE EFICAZ</h2>
+
+                <div class="phase-grid">
+                    <div class="phase-box">
+                        <span class="phase-name">FASE A</span>
+                        <span class="phase-value">
+                            <strong id="current-a">--</strong><small> A</small>
+                        </span>
+                    </div>
+
+                    <div class="phase-box">
+                        <span class="phase-name">FASE B</span>
+                        <span class="phase-value">
+                            <strong id="current-b">--</strong><small> A</small>
+                        </span>
+                    </div>
+
+                    <div class="phase-box">
+                        <span class="phase-name">FASE C</span>
+                        <span class="phase-value">
+                            <strong id="current-c">--</strong><small> A</small>
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <footer class="last-update">
+                Última leitura: <span id="last-update">--</span>
+            </footer>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

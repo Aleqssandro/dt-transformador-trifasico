@@ -1,0 +1,326 @@
+Include trafo_params.dat
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "Mesh_Trafo"
+  Include Path "materials"
+  Results Directory "Results"
+End
+
+Simulation
+  Max Output Level = 3
+  Coordinate System = Cartesian
+  Coordinate Mapping(3) = 1 2 3
+  Coordinate Scaling = 1 !0.001
+  
+  ! Simulation Type = Transient
+  ! Timestepping Method = BDF
+  ! BDF Order = 2
+
+  ! Output Intervals(1) = 1
+  ! Timestep Sizes = $ 1/f/n ! 40 passos por ciclo
+  ! Timestep Intervals = $ 2*n! Serão simulados 25 ciclos elétricos
+
+  Steady State Max Iterations = 1
+  Simulation Type = Steady
+
+  Solver Input File = case.sif
+  Post File = $vtu_name
+
+  ! Use Mesh Names = Logical True
+End
+
+Constants
+  Gravity(4) = 0 -1 0 9.82
+  Stefan Boltzmann = 5.670374419e-08
+  Permittivity of Vacuum = 8.85418781e-12
+  Permeability of Vacuum = 1.25663706e-6
+  Boltzmann Constant = 1.380649e-23
+  Unit Charge = 1.6021766e-19
+End
+
+!------ body section -----
+
+Body 1
+  Name = "C_HV_Minus"
+  Target Bodies(1) = 1
+  Equation = 1
+  Material = 1
+  ! Body Force = 8
+End
+
+Body 2
+  Name = "C_LV_Minus"
+  Target Bodies(1) = 2
+  Equation = 1
+  Material = 1
+  Body Force = 6
+End
+
+Body 3
+  Name = "C_LV_Plus"
+  Target Bodies(1) = 3
+  Equation = 1
+  Material = 1
+  Body Force = 5
+End
+
+Body 4
+  Name = "C_HV_Plus"
+  Target Bodies(1) = 4
+  Equation = 1
+  Material = 1
+  ! Body Force = 7
+End
+
+Body 5
+  Name = "A_HV_Minus"
+  Target Bodies(1) = 5
+  Equation = 1
+  Material = 1
+  ! Body Force = 10
+End
+
+Body 6
+  Name = "A_LV_Minus"
+  Target Bodies(1) = 6
+  Equation = 1
+  Material = 1
+  Body Force = 2
+End
+
+Body 7
+  Name = "core"
+  Target Bodies(1) = 7
+  Equation = 1
+  Material = 2
+End
+
+Body 8
+  Name = "A_LV_Plus"
+  Target Bodies(1) = 8
+  Equation = 1
+  Material = 1
+  Body Force = 1
+End
+
+Body 9
+  Name = "A_HV_Plus"
+  Target Bodies(1) = 9
+  Equation = 1
+  Material = 1
+  ! Body Force = 9
+End
+
+Body 10
+  Name = "B_HV_Minus"
+  Target Bodies(1) = 10
+  Equation = 1
+  Material = 1
+  ! Body Force = 12
+End
+
+Body 11
+  Name = "B_LV_Minus"
+  Target Bodies(1) = 11
+  Equation = 1
+  Material = 1
+  Body Force = 4
+End
+
+Body 12
+  Name = "B_LV_Plus"
+  Target Bodies(1) = 12
+  Equation = 1
+  Material = 1
+  Body Force = 3
+End
+
+Body 13
+  Name = "B_HV_Plus"
+  Target Bodies(1) = 13
+  Equation = 1
+  Material = 1
+  ! Body Force = 11
+End
+
+Body 14
+  Name = "Air"
+  Target Bodies(1) = 14
+  Equation = 1
+  Material = 1
+End
+
+!------ solver section -----
+
+Solver 1
+  Exec Solver = Always
+  Equation = MgDyn2D
+  Variable = Potential
+
+  Procedure = "MagnetoDynamics2D" "MagnetoDynamics2D"
+  
+  Nonlinear System Convergence Tolerance = 1.0e-4 
+  Nonlinear System Max Iterations = 30 
+  Linear System Solver = Direct 
+  Linear System Iterative Method = MUMPS 
+
+  ! Stabilize = True
+  ! Optimize Bandwidth = True
+  ! Steady State Convergence Tolerance = 1.0e-5
+  ! Nonlinear System Convergence Tolerance = 1.0e-7
+  ! Nonlinear System Max Iterations = 20
+  ! Nonlinear System Newton After Iterations = 3
+  ! Nonlinear System Newton After Tolerance = 1.0e-3
+  ! Nonlinear System Relaxation Factor = 1
+  ! Linear System Solver = Iterative
+  ! Linear System Iterative Method = BiCGStab
+  ! Linear System Max Iterations = 500
+  ! Linear System Convergence Tolerance = 1.0e-10
+  ! BiCGstabl polynomial degree = 2
+  ! Linear System Preconditioning = ILU0
+  ! Linear System ILUT Tolerance = 1.0e-3
+  ! Linear System Abort Not Converged = False
+  ! Linear System Residual Output = 10
+  ! Linear System Precondition Recompute = 1
+End
+
+Solver 2
+  Exec Solver = Always
+  Equation = MgDynPost
+  Potential Variable = "Potential" 
+
+  Procedure = "MagnetoDynamics" "MagnetoDynamicsCalcFields"
+
+  Linear System Solver = Direct 
+  Linear System Iterative Method = MUMPS   
+  
+  ! Stabilize = True
+  ! Optimize Bandwidth = True
+  ! Steady State Convergence Tolerance = 1.0e-5
+  ! Nonlinear System Convergence Tolerance = 1.0e-7
+  ! Nonlinear System Max Iterations = 20
+  ! Nonlinear System Newton After Iterations = 3
+  ! Nonlinear System Newton After Tolerance = 1.0e-3
+  ! Nonlinear System Relaxation Factor = 1
+  ! Linear System Solver = Iterative
+  ! Linear System Iterative Method = BiCGStab
+  ! Linear System Max Iterations = 500
+  ! Linear System Convergence Tolerance = 1.0e-10
+  ! BiCGstabl polynomial degree = 2
+  ! Linear System Preconditioning = ILU0
+  ! Linear System ILUT Tolerance = 1.0e-3
+  ! Linear System Abort Not Converged = False
+  ! Linear System Residual Output = 10
+  ! Linear System Precondition Recompute = 1
+
+  Calculate Current Density = Logical True
+  Impose Body Force Current = Logical True
+End
+
+Equation 1
+  Name = "MgDyn"
+  Active Solvers(2) = 1 2
+End
+
+Material 1
+  Name = "Air (room temperature)"
+  Heat Conductivity = 0.0257
+  Viscosity = 1.983e-5
+  Heat Capacity = 1005.0
+  Heat expansion Coefficient = 3.43e-3
+  Sound speed = 343.0
+  Density = 1.205
+  Relative Permittivity = 1.00059
+  Relative Permeability = 1.00000037
+End
+
+Material 2
+  Name = "Iron"
+  INCLUDE el_steel_M800_65A
+  Electric Conductivity = 0
+End
+
+Body Force 1
+  Name = "Current_A_Plus_LV"
+  Calculate Potential = Logical True
+  Current Density = Real MATC "J_A"
+End
+
+Body Force 2
+  Name = "Current_A_Minus_LV"
+  Calculate Potential = Logical True
+  Current Density = Real MATC "-1*J_A"
+End
+
+Body Force 3
+  Name = "Current_B_Plus_LV"
+  Calculate Potential = Logical True
+  Current Density = Real MATC "J_B"
+End
+
+Body Force 4
+  Name = "Current_B_Minus_LV"
+  Calculate Potential = Logical True
+  Current Density = Real MATC "-1*J_B"
+End
+
+Body Force 5
+  Name = "Current_C_Plus_LV"
+  Calculate Potential = Logical True
+  Current Density = Real MATC "J_C"
+End
+
+Body Force 6
+  Name = "Current_C_Minus_LV"
+  Calculate Potential = Logical True
+  Current Density = Real MATC "-1*J_C"
+End
+
+! Body Force 7
+!   Name = "Current_A_Plus_HV"
+!   Calculate Potential = Logical True
+!   Current Density = Variable time
+!     Real MATC "J_HV*cos(2*pi*f*tx(0)+pi)"
+! End
+
+! Body Force 8
+!   Name = "Current_A_Minus_HV"
+!   Calculate Potential = Logical True
+!   Current Density = Variable time
+!     Real MATC "-1*J_HV*cos(2*pi*f*tx(0)+pi)"
+! End
+
+! Body Force 9
+!   Name = "Current_B_Plus_HV"
+!   Calculate Potential = Logical True
+!   Current Density = Variable time
+!     Real MATC "J_HV*cos(2*pi*f*tx(0)-1*((2*pi)/3)+pi)" !-120 = -1*((2*pi)/3)
+! End
+
+! Body Force 10
+!   Name = "Current_B_Minus_HV"
+!   Calculate Potential = Logical True
+!   Current Density = Variable time
+!     Real MATC "-1*J_HV*cos(2*pi*f*tx(0)-1*((2*pi)/3)+pi)"
+! End
+
+! Body Force 11
+!   Name = "Current_C_Plus_HV"
+!   Calculate Potential = Logical True
+!   Current Density = Variable time
+!     Real MATC "J_HV*cos(2*pi*f*tx(0)+((2*pi)/3)+pi)"
+! End
+
+! Body Force 12
+!   Name = "Current_C_Minus_HV"
+!   Calculate Potential = Logical True
+!   Current Density = Variable time
+!     Real MATC "-1*J_HV*cos(2*pi*f*tx(0)+((2*pi)/3)+pi)"
+! End
+
+Boundary Condition 1
+  Target Boundaries(1) = 1 
+  Name = "Outer"
+  Potential = 0
+End

@@ -1,0 +1,218 @@
+:root {
+    --green: #8dc73f;
+    --green-dark: #76ad2f;
+    --page-bg: #f1f2f3;
+    --white: #ffffff;
+    --black: #050505;
+    --muted: rgba(255, 255, 255, 0.85);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--page-bg);
+    color: var(--black);
+}
+
+body {
+    padding: 20px;
+}
+
+.dashboard {
+    width: min(1500px, 100%);
+    min-height: calc(100vh - 40px);
+    margin: 0 auto;
+    padding: 20px;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+}
+
+.simulation-panel {
+    min-width: 0;
+    display: flex;
+    align-items: stretch;
+}
+
+.simulation-frame {
+    position: relative;
+    width: 100%;
+    min-height: 620px;
+    background: #3639a3;
+    overflow: hidden;
+}
+
+.simulation-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+}
+
+.status-badge {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.68);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.status-badge.visible {
+    opacity: 1;
+}
+
+.monitor-panel {
+    min-width: 0;
+    background: var(--green);
+    padding: 28px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.monitor-header {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.monitor-header h1 {
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(2.2rem, 4vw, 4.3rem);
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+}
+
+.connection-status {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.metric-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 24px 24px 22px;
+    margin-bottom: 18px;
+}
+
+.metric-card h2 {
+    margin: 0 0 22px;
+    text-align: center;
+    font-size: clamp(1.7rem, 2.8vw, 3rem);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+}
+
+.phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.phase-box {
+    min-width: 0;
+    background: var(--green);
+    color: var(--white);
+    border-radius: 15px;
+    padding: 10px 8px 12px;
+    text-align: center;
+}
+
+.phase-name {
+    display: block;
+    font-size: clamp(0.8rem, 1.25vw, 1.1rem);
+    line-height: 1;
+    font-weight: 900;
+}
+
+.phase-value {
+    display: block;
+    margin-top: 4px;
+    white-space: nowrap;
+    font-size: clamp(1.1rem, 2vw, 1.85rem);
+    line-height: 1;
+    font-weight: 900;
+}
+
+.phase-value strong {
+    font: inherit;
+}
+
+.phase-value small {
+    font-size: 0.75em;
+    font-weight: 900;
+}
+
+.last-update {
+    margin-top: auto;
+    padding-top: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: right;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+@media (max-width: 980px) {
+    body {
+        padding: 10px;
+    }
+
+    .dashboard {
+        min-height: auto;
+        padding: 10px;
+        grid-template-columns: 1fr;
+    }
+
+    .simulation-frame {
+        min-height: 420px;
+    }
+
+    .monitor-header {
+        text-align: center;
+    }
+}
+
+@media (max-width: 560px) {
+    .monitor-panel {
+        padding: 22px 14px 16px;
+    }
+
+    .metric-card {
+        padding: 20px 14px;
+    }
+
+    .phase-grid {
+        gap: 8px;
+    }
+
+    .phase-box {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .simulation-frame {
+        min-height: 300px;
+    }
+}
+
+body{background:#e9eef1;color:#152b30}.dashboard{border-radius:18px;box-shadow:0 8px 32px #152b3012}.monitor-panel{background:#174d46;border-radius:14px;color:white}.simulation-frame{border-radius:14px;background:#182b39}.metric-card{color:#152b30}.phase-box{background:#e5f0eb;color:#174d46}.monitor-header h1{font-size:clamp(2rem,3vw,3rem);letter-spacing:-.03em}.monitor-header p{font-size:.9rem}.simulation-frame img:not([src]){visibility:hidden}
